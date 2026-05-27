@@ -6,6 +6,28 @@ import Link from "next/link";
 export default function Home() {
   const [content, setContent] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const galleryImages = [
+    "/uploads/111.jpg",
+    "/uploads/111.jpg",
+    "/uploads/111.jpg",
+    "/uploads/111.jpg",
+    "/uploads/111.jpg",
+    "/uploads/111.jpg",
+    "/uploads/111.jpg",
+    "/uploads/111.jpg",
+    "/uploads/111.jpg",
+    "/uploads/111.jpg"
+  ];
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % galleryImages.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
+  };
 
   useEffect(() => {
     fetch("/api/content")
@@ -162,7 +184,7 @@ export default function Home() {
               
               <div className="flex justify-center">
                 <img 
-                  src="/uploads/112.jpg" 
+                  src="/uploads/112.png" 
                   alt="Купольная беседка" 
                   className="max-w-full h-auto rounded-xl shadow-2xl"
                 />
@@ -194,6 +216,129 @@ export default function Home() {
                 <h3 className="text-sm font-bold text-[#3D3D3D]">{item.title}</h3>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Photo Gallery Section */}
+      <section id="gallery" className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-4xl font-bold text-center mb-12 text-[#3D3D3D]">Фотогалерея</h2>
+          
+          <div className="max-w-4xl mx-auto relative">
+            <div className="relative">
+              <img 
+                src={galleryImages[currentSlide]} 
+                alt={`Купольная беседка ${currentSlide + 1}`} 
+                className="w-full h-[500px] object-cover rounded-3xl shadow-2xl"
+              />
+              
+              <button 
+                onClick={prevSlide}
+                className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/80 hover:bg-white rounded-full flex items-center justify-center shadow-lg transition"
+              >
+                <svg className="w-6 h-6 text-[#3D3D3D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7"/>
+                </svg>
+              </button>
+              
+              <button 
+                onClick={nextSlide}
+                className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/80 hover:bg-white rounded-full flex items-center justify-center shadow-lg transition"
+              >
+                <svg className="w-6 h-6 text-[#3D3D3D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/>
+                </svg>
+              </button>
+              
+              <div className="flex justify-center mt-6 space-x-2">
+                {galleryImages.map((_, index) => (
+                  <button 
+                    key={index} 
+                    onClick={() => setCurrentSlide(index)}
+                    className={`w-3 h-3 rounded-full transition ${index === currentSlide ? 'bg-[#8B7355] scale-125' : 'bg-gray-300 hover:bg-gray-400'}`}
+                  ></button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Glamping Section */}
+      <section id="glamping" className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-4xl font-bold text-center mb-8 text-[#3D3D3D]">Купольные беседки для глэмпинга</h2>
+            
+            <p className="text-lg text-center mb-12 text-[#3D3D3D]">
+              РОСКОШНЫЙ ГЛЭМПИНГ В КУПОЛЬНОЙ БЕСЕДКЕ: НОВАЯ ФОРМА ОТДЫХА!
+            </p>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+              <div className="space-y-6">
+                <p className="text-gray-700">
+                  Устали от однообразных отелей и скучных кемпингов? Мечтаете о необычном отдыхе, который запомнится навсегда?
+                </p>
+                <p className="text-gray-700">
+                  Представляем вашему вниманию эксклюзивные купольные беседки для глэмпинга – идеальное сочетание комфорта и природной роскоши!
+                </p>
+                
+                <div className="mt-8">
+                  <h3 className="text-xl font-bold mb-4 text-[#3D3D3D]">Почему наши купольные беседки – это выбор успешных людей:</h3>
+                  <ul className="space-y-2 text-gray-700">
+                    <li className="flex items-start">
+                      <span className="mr-2">✓</span>
+                      <span>Изящный дизайн, вдохновленный архитектурой древних храмов</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="mr-2">✓</span>
+                      <span>Прочная конструкция из современных материалов</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="mr-2">✓</span>
+                      <span>Максимальная защита от непогоды при минималистичном весе</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="mr-2">✓</span>
+                      <span>Уникальная система вентиляции для идеального микроклимата</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="mr-2">✓</span>
+                      <span>Возможность установки в любом живописном месте</span>
+                    </li>
+                  </ul>
+                </div>
+                
+                <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200 mt-8">
+                  <h3 className="text-xl font-bold mb-4 text-[#3D3D3D]">Оставьте заявку и наш менеджер проконсультирует вас</h3>
+                  <form className="space-y-4">
+                    <input type="text" placeholder="Ваше имя" className="w-full px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-[#8B7355] text-base" required />
+                    <div className="flex items-center border border-gray-300 rounded-full overflow-hidden">
+                      <div className="bg-gray-100 px-3 py-3 flex items-center space-x-1">
+                        <span>🇷🇺</span>
+                        <span className="text-gray-500">+7</span>
+                      </div>
+                      <input type="tel" placeholder="(000) 000-00-00" className="flex-1 px-4 py-3 focus:outline-none text-base" required />
+                    </div>
+                    <button type="submit" className="w-full bg-[#3D3D3D] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#5A4A3A] transition text-lg">
+                      Перезвоните мне
+                    </button>
+                  </form>
+                </div>
+              </div>
+              
+              <div className="flex justify-center">
+                <video 
+                  src="/uploads/video1.mp4" 
+                  controls 
+                  className="w-full max-w-lg rounded-3xl shadow-2xl"
+                  poster="/uploads/111.jpg"
+                >
+                  Ваш браузер не поддерживает видео.
+                </video>
+              </div>
+            </div>
           </div>
         </div>
       </section>
