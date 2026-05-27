@@ -201,13 +201,17 @@ export default function Home() {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {[
-              { title: "КУПОЛЬНЫЕ ГРИЛЬ БЕСЕДКИ", img: "/uploads/111.jpg" },
-              { title: "КУПОЛЬНЫЕ БЕСЕДКИ С ДВЕРЬЮ", img: "/uploads/111.jpg" },
-              { title: "КУПОЛЬНАЯ БЕСЕДКА С ПОЛОВИНОЙ ОТКРЫВАНИЯ", img: "/uploads/111.jpg" },
-              { title: "КРУГЛЫЙ ПАВИЛЬОН ДЛЯ БАССЕЙНА", img: "/uploads/111.jpg" },
-              { title: "ОВАЛЬНЫЙ ПАВИЛЬОН ДЛЯ БАССЕЙНА", img: "/uploads/111.jpg" }
+              { title: "КУПОЛЬНЫЕ ГРИЛЬ БЕСЕДКИ", img: "/uploads/111.jpg", link: "/grill-besedki" },
+              { title: "КУПОЛЬНЫЕ БЕСЕДКИ С ДВЕРЬЮ", img: "/uploads/111.jpg", link: null },
+              { title: "КУПОЛЬНАЯ БЕСЕДКА С ПОЛОВИНОЙ ОТКРЫВАНИЯ", img: "/uploads/111.jpg", link: "/kupolnaya-besedka-polnaya-otkryvanie" },
+              { title: "КРУГЛЫЙ ПАВИЛЬОН ДЛЯ БАССЕЙНА", img: "/uploads/111.jpg", link: "/kruglyj-pavilon-dlya-bassejna" },
+              { title: "ОВАЛЬНЫЙ ПАВИЛЬОН ДЛЯ БАССЕЙНА", img: "/uploads/111.jpg", link: null }
             ].map((item, index) => (
-              <div key={index} className="text-center">
+              <div 
+                key={index} 
+                onClick={() => item.link && window.location.assign(item.link)}
+                className={`text-center ${item.link ? 'cursor-pointer' : ''}`}
+              >
                 <img 
                   src={item.img} 
                   alt={item.title} 
@@ -343,17 +347,118 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Reviews Section */}
+      <section id="reviews" className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-4xl font-bold text-center mb-12 text-[#3D3D3D]">Отзывы</h2>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="relative rounded-2xl overflow-hidden shadow-lg bg-gray-900">
+                <video 
+                  src="/uploads/video1.mp4" 
+                  controls 
+                  className="w-full h-96 object-cover"
+                  poster="/uploads/111.jpg"
+                >
+                  Ваш браузер не поддерживает видео.
+                </video>
+                <div className="absolute top-4 left-1/2 -translate-x-1/2">
+                  <svg className="w-16 h-16 text-white/50" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="45" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M50 5 C25 5 5 25 5 50 C5 75 25 95 50 95 C75 95 95 75 95 50 C95 25 75 5 50 5" stroke="currentColor" strokeWidth="1"/>
+                    <path d="M50 5 V95 M5 50 H95 M20 20 L80 80 M80 20 L20 80" stroke="currentColor" strokeWidth="1"/>
+                  </svg>
+                </div>
+                <div className="absolute bottom-4 left-0 right-0 text-center">
+                  <p className="text-white text-lg font-bold">89173903666</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Production Section */}
+      <section id="production" className="py-16 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-4xl font-bold text-center mb-12 text-[#3D3D3D]">Наше производство</h2>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+              <div className="space-y-4">
+                <ul className="space-y-3 text-gray-700">
+                  <li className="flex items-start">
+                    <span className="mr-2">•</span>
+                    <span>Надёжная конструкция</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="mr-2">•</span>
+                    <span>Каркас из холоднокатаной стальной профильной трубы 50х25х2, покрыт порошковой краской</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="mr-2">•</span>
+                    <span>Прозрачная оболочка выполнена из монолитного высокопрочного морозостойкого поликарбоната с УФ защитой (в 200 раз крепче стекла). Сохраняется комфортная температура в любую погоду, обеспечена циркуляция свежего воздуха благодаря идеальной конструкции.</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="mr-2">•</span>
+                    <span>Срок службы беседок до 15 лет</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="mr-2">•</span>
+                    <span>Выдерживают любые снеговые и ветровые условия</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="mr-2">•</span>
+                    <span>Только цельно листовой поликарбонат, поэтому полностью герметичны</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="mr-2">•</span>
+                    <span>Только негорючие материалы</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="mr-2">•</span>
+                    <span>Купол имеет вид стеклянной прозрачной вытянутой полусферы.</span>
+                  </li>
+                </ul>
+              </div>
+              
+              <div className="flex justify-center">
+                <img 
+                  src="/uploads/111.jpg" 
+                  alt="Наше производство" 
+                  className="max-w-full h-auto rounded-3xl shadow-2xl"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Catalog Section */}
       <section id="catalog" className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12 text-[#3D3D3D]">Каталог купольных конструкций</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {data.products.map((product) => (
-                <Link key={product.id} href="#contacts" className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition group border border-gray-200">
-                  <div className="h-64 bg-gradient-to-br from-[#8B7355] to-[#5A4A3A] flex items-center justify-center">
+                <div 
+                  key={product.id} 
+                  onClick={() => {
+                    if (product.id === 2) {
+                      window.location.assign('/grill-besedki');
+                    } else if (product.id === 3) {
+                      window.location.assign('/kruglyj-pavilon-dlya-bassejna');
+                    } else {
+                      window.location.hash = 'contacts';
+                    }
+                  }}
+                  style={{cursor: 'pointer'}}
+                  className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition group border border-gray-200 h-full"
+                >
+                  <div className="h-64 bg-gradient-to-br from-[#8B7355] to-[#5A4A3A] flex items-center justify-center pointer-events-none">
                     <span className="text-7xl">{product.icon}</span>
                   </div>
-                  <div className="p-6">
+                  <div className="p-6 pointer-events-none">
                     <h3 className="text-xl font-bold mb-3 text-[#3D3D3D] group-hover:text-[#8B7355] transition">{product.title}</h3>
                     <p className="text-gray-600 mb-4">{product.description}</p>
                     <ul className="text-gray-500 text-sm space-y-2 mb-4">
@@ -363,7 +468,7 @@ export default function Home() {
                     </ul>
                     <p className="text-[#8B7355] font-bold text-2xl">от {product.price.toLocaleString()} ₽</p>
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           </div>
