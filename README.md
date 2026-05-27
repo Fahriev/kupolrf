@@ -1,36 +1,161 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🏠 Беседки и Купальни — Next.js Сайт
 
-## Getting Started
+Готовый SEO-оптимизированный сайт для компании по изготовлению беседок и купален.
 
-First, run the development server:
+## 🚀 Быстрый Старт
 
+### Установка зависимостей
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd my-site
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Локальная разработка
+```bash
+npm run dev
+```
+Откройте http://localhost:3000
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Сборка для продакшена
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🌐 Деплой на Домен
 
-## Learn More
+### Вариант 1: Vercel (Рекомендуется)
 
-To learn more about Next.js, take a look at the following resources:
+1. Установите Vercel CLI:
+```bash
+npm i -g vercel
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Войдите в аккаунт:
+```bash
+vercel login
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Деплой:
+```bash
+vercel
+```
 
-## Deploy on Vercel
+4. Для продакшена:
+```bash
+vercel --prod
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+5. Подключите домен в панели Vercel:
+   - Перейдите в проект на https://vercel.com/dashboard
+   - Settings → Domains → Добавьте ваш домен
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Вариант 2: Vercel через GitHub
+
+1. Загрузите код в GitHub репозиторий
+2. В Vercel выберите "Import Project" → ваш репозиторий
+3. Vercel автоматически настроит деплой
+4. В настройках проекта добавьте домен
+
+### Вариант 3: Свой сервер
+
+1. Соберите проект:
+```bash
+npm run build
+```
+
+2. Загрузите папку `.next` и `package.json` на сервер
+3. Установите зависимости и запустите:
+```bash
+npm install
+npm start
+```
+
+## 🔧 Настройка Домена
+
+### В панели хостинга/Vercel:
+1. Добавьте домен в проект
+2. Настройте DNS записи:
+   - A запись: указывает на IP сервера
+   - CNAME: указывает на vercel.app (для Vercel)
+
+### SSL Сертификат:
+- Vercel автоматически выдаёт SSL
+- Для своего сервера используйте Let's Encrypt
+
+## 🤖 SEO Настройка
+
+### 1. Обновите metadata в `app/layout.js`:
+- `title` — название сайта
+- `description` — описание для поисковиков
+- `canonical` — canonical URL вашего домена
+
+### 2. Верификация в поисковиках:
+
+**Google Search Console:**
+```javascript
+verification: {
+  google: 'ваш-код-из-search-console',
+}
+```
+
+**Яндекс.Вебмастер:**
+```javascript
+verification: {
+  yandex: 'ваш-код-из-вебмастера',
+}
+```
+
+### 3. Проверьте файлы:
+- `app/sitemap.js` — карта сайта для роботов
+- `app/robots.js` — правила для поисковых роботов
+
+### 4. После деплоя:
+1. Добавьте sitemap в Google Search Console
+2. Добавьте sitemap в Яндекс.Вебмастер
+3. Отправьте URL на индексацию
+
+## 📱 Структура Сайта
+
+```
+my-site/
+├── app/
+│   ├── layout.js        # Основной макет + SEO metadata
+│   ├── page.js          # Главная страница
+│   ├── sitemap.js       # Карта сайта
+│   ├── robots.js        # Правила для роботов
+│   └── globals.css      # Стили
+├── public/              # Статические файлы
+├── package.json
+└── vercel.json          # Конфиг Vercel
+```
+
+## 🛠️ Команды
+
+```bash
+npm run dev      # Разработка
+npm run build    # Сборка
+npm start        # Запуск продакшена
+npm run lint     # Проверка кода
+```
+
+## 📞 Контакты
+
+Замените в `app/page.js`:
+- Телефон: `+7 (999) 000-00-00`
+- Email: `info@gazebos-baths.ru`
+
+## ✅ Чеклист перед запуском
+
+- [ ] Обновлены все контакты в `app/page.js`
+- [ ] Указан canonical URL в `app/layout.js`
+- [ ] Настроены metadata (title, description)
+- [ ] Добавлены верификации Google/Yandex
+- [ ] Проверен sitemap и robots
+- [ ] Настроен домен в хостинге
+- [ ] Проверен SSL сертификат
+- [ ] Добавлен сайт в Search Console и Вебмастер
+
+## 📄 Лицензия
+
+Можно использовать для коммерческих проектов.

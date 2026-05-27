@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f3f4f6; padding: 2rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 { font-size: 1.875rem; font-weight: bold; margin-bottom: 1.5rem; }
+    h2 { font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem; }
+    .card { background: white; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 1.5rem; margin-bottom: 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.25rem; }
+    input, select { width: 100%; padding: 0.5rem 0.75rem; border: 1px solid #d1d5db; border-radius: 0.375rem; }
+    button { background: #16a34a; color: white; padding: 0.5rem 1rem; border-radius: 0.375rem; border: none; cursor: pointer; }
+    button:hover { background: #15803d; }
+    .btn-danger { color: #dc2626; background: none; border: none; cursor: pointer; font-size: 1.25rem; }
+    .product-item { border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 1rem; margin-bottom: 1rem; }
+    .product-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem; }
+    .message { margin-bottom: 1rem; padding: 1rem; border-radius: 0.5rem; }
+    .message.success { background: #d1fae5; border: 1px solid #34d399; }
+    .message.error { background: #fee2e2; border: 1px solid #f87171; }
+    .btn-save { background: #16a34a; color: white; padding: 0.75rem 2rem; border-radius: 0.5rem; font-weight: 600; font-size: 1.125rem; border: none; cursor: pointer; display: block; margin: 0 auto; }
+    .btn-save:disabled { background: #9ca3af; cursor: not-allowed; }
+    .link { color: #2563eb; text-decoration: underline; margin-top: 2rem; display: block; text-align: center; }
+    
+    /* Login Modal */
+    .login-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+    .login-modal { background: white; padding: 2rem; border-radius: 0.5rem; width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+    .login-modal h2 { margin-bottom: 1.5rem; text-align: center; }
+    .login-modal .form-group { margin-bottom: 1rem; }
+    .login-modal button { width: 100%; margin-top: 1rem; }
+    .hidden { display: none !important; }
+    .logout-btn { background: #dc2626; float: right; }
+    .logout-btn:hover { background: #b91c1c; }
+  </style>
+</head>
+<body>
+  <!-- Login Modal -->
+  <div id="loginModal" class="login-overlay">
+    <div class="login-modal">
+      <h2>🔐 Вход в админку</h2>
+      <div id="loginMessage"></div>
+      <div class="form-group">
+        <label>Логин</label>
+        <input type="text" id="loginUsername" placeholder="admin" />
+      </div>
+      <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" id="loginPassword" placeholder="Введите пароль" />
+      </div>
+      <button onclick="login()">Войти</button>
+      <p style="margin-top: 1rem; text-align: center; color: #6b7280; font-size: 0.875rem;">
+        Логин: <strong>admin</strong><br>Пароль: <strong>kupol2024</strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="container" id="adminContent">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h1>🛠️ Админ-панель</h1>
+      <button class="logout-btn" onclick="logout()" style="padding: 0.5rem 1rem;">Выйти</button>
+    </div>
+    <div id="message"></div>
+
+    <div class="card">
+      <h2>🌐 Настройки сайта</h2>
+      <div class="grid" id="siteSettings"></div>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2>📦 Товары (<span id="productCount">0</span>)</h2>
+        <button onclick="addProduct()">+ Добавить товар</button>
+      </div>
+      <div id="productsList"></div>
+    </div>
+
+    <button class="btn-save" onclick="saveContent()">💾 Сохранить все изменения</button>
+    <a href="/" class="link">→ Перейти на сайт</a>
+  </div>
+
+  <script>
+    // Default credentials (CHANGE THIS!)
+    const ADMIN_LOGIN = 'admin';
+    const ADMIN_PASSWORD = 'kupol2024';
+    
+    let content = null;
+    let isAuthenticated = false;
+
+    // Check if already logged in
+    function checkAuth() {
+      const loggedIn = sessionStorage.getItem('adminAuthenticated');
+      if (loggedIn === 'true') {
+        isAuthenticated = true;
+        document.getElementById('loginModal').classList.add('hidden');
+        document.getElementById('adminContent').classList.remove('hidden');
+        fetchContent();
+      } else {
+        document.getElementById('loginModal').classList.remove('hidden');
+        document.getElementById('adminContent').classList.add('hidden');
+      }
+    }
+
+    async function login() {
+      const username = document.getElementById('loginUsername').value;
+      const password = document.getElementById('loginPassword').value;
+      const msg = document.getElementById('loginMessage');
+
+      if (username === ADMIN_LOGIN && password === ADMIN_PASSWORD) {
+        sessionStorage.setItem('adminAuthenticated', 'true');
+        isAuthenticated = true;
+        msg.innerHTML = '';
+        document.getElementById('loginModal').classList.add('hidden');
+        document.getElementById('adminContent').classList.remove('hidden');
+        await fetchContent();
+      } else {
+        msg.innerHTML = '<div class="message error">❌ Неверный логин или пароль</div>';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('adminAuthenticated');
+      isAuthenticated = false;
+      content = null;
+      document.getElementById('loginModal').classList.remove('hidden');
+      document.getElementById('adminContent').classList.add('hidden');
+      document.getElementById('loginUsername').value = '';
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('loginMessage').innerHTML = '';
+    }
+
+    async function fetchContent() {
+      try {
+        const res = await fetch('/api/content');
+        if (!res.ok) throw new Error('HTTP error! ' + res.status);
+        content = await res.json();
+        render();
+      } catch (error) {
+        console.error('Error fetching content:', error);
+        showMessage('Ошибка загрузки: ' + error.message, 'error');
+      }
+    }
+
+    function showMessage(text, type = 'success') {
+      const msg = document.getElementById('message');
+      msg.innerHTML = `<div class="message ${type}">${text}</div>`;
+      setTimeout(() => msg.innerHTML = '', 5000);
+    }
+
+    function render() {
+      if (!content) {
+        document.getElementById('productsList').innerHTML = '<p>Нет данных...</p>';
+        return;
+      }
+
+      // Render site settings
+      const settings = document.getElementById('siteSettings');
+      settings.innerHTML = `
+        <div class="form-group">
+          <label>Заголовок</label>
+          <input type="text" value="${content.site.title || ''}" onchange="updateSite('title', this.value)">
+        </div>
+        <div class="form-group">
+          <label>Подзаголовок</label>
+          <input type="text" value="${content.site.subtitle || ''}" onchange="updateSite('subtitle', this.value)">
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="text" value="${content.site.phone || ''}" onchange="updateSite('phone', this.value)">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="text" value="${content.site.email || ''}" onchange="updateSite('email', this.value)">
+        </div>
+        <div class="form-group">
+          <label>Гарантия</label>
+          <input type="text" value="${content.site.warranty || ''}" onchange="updateSite('warranty', this.value)">
+        </div>
+        <div class="form-group">
+          <label>Срок производства</label>
+          <input type="text" value="${content.site.productionTime || ''}" onchange="updateSite('productionTime', this.value)">
+        </div>
+      `;
+
+      // Render products
+      document.getElementById('productCount').textContent = content.products ? content.products.length : 0;
+      const products = document.getElementById('productsList');
+      
+      if (!content.products || content.products.length === 0) {
+        products.innerHTML = '<p>Нет товаров</p>';
+        return;
+      }
+      
+      products.innerHTML = content.products.map(p => `
+        <div class="product-item">
+          <div class="product-header">
+            <h3>Товар #${p.id}</h3>
+            <button class="btn-danger" onclick="deleteProduct(${p.id})">🗑️</button>
+          </div>
+          <div class="grid">
+            <div class="form-group">
+              <label>Название</label>
+              <input type="text" value="${p.title || ''}" onchange="updateProduct(${p.id}, 'title', this.value)">
+            </div>
+            <div class="form-group">
+              <label>Цена (₽)</label>
+              <input type="number" value="${p.price || 0}" onchange="updateProduct(${p.id}, 'price', Number(this.value))">
+            </div>
+            <div class="form-group">
+              <label>Описание</label>
+              <input type="text" value="${p.description || ''}" onchange="updateProduct(${p.id}, 'description', this.value)">
+            </div>
+            <div class="form-group">
+              <label>Цвет</label>
+              <select onchange="updateProduct(${p.id}, 'color', this.value)">
+                <option value="green" ${p.color === 'green' ? 'selected' : ''}>Зелёный</option>
+                <option value="blue" ${p.color === 'blue' ? 'selected' : ''}>Синий</option>
+                <option value="orange" ${p.color === 'orange' ? 'selected' : ''}>Оранжевый</option>
+                <option value="cyan" ${p.color === 'cyan' ? 'selected' : ''}>Голубой</option>
+                <option value="purple" ${p.color === 'purple' ? 'selected' : ''}>Фиолетовый</option>
+                <option value="pink" ${p.color === 'pink' ? 'selected' : ''}>Розовый</option>
+                <option value="yellow" ${p.color === 'yellow' ? 'selected' : ''}>Жёлтый</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Иконка (если нет фото)</label>
+              <input type="text" value="${p.icon || ''}" onchange="updateProduct(${p.id}, 'icon', this.value)">
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>Фото товара</label>
+              ${p.image ? `<img src="${p.image}" style="max-width: 200px; max-height: 150px; object-fit: cover; margin-bottom: 0.5rem; border-radius: 0.375rem;"><br>` : '<p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 0.5rem;">Нет фото</p>'}
+              <input type="file" accept="image/*" onchange="uploadImage(${p.id}, this)">
+              <small style="color: #6b7280;">Макс. размер 500KB. Фото будет сохранено в JSON.</small>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateSite(field, value) {
+      if (!content) return;
+      content.site[field] = value;
+    }
+
+    function updateProduct(id, field, value) {
+      if (!content) return;
+      const product = content.products.find(p => p.id === id);
+      if (product) product[field] = value;
+    }
+
+    async function uploadImage(productId, input) {
+      const file = input.files[0];
+      if (!file) return;
+
+      console.log('File selected:', file.name, 'Size:', file.size, 'bytes');
+
+      if (file.size > 2 * 1024 * 1024) { // 2MB
+        showMessage('❌ Размер фото не должен превышать 2MB', 'error');
+        return;
+      }
+
+      const product = content.products.find(p => p.id === productId);
+      if (!product) {
+        showMessage('❌ Товар не найден', 'error');
+        return;
+      }
+      
+      try {
+        // Конвертируем фото в base64
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          const base64 = e.target.result;
+          console.log('Base64 length:', base64.length);
+          product.image = base64;
+          product.icon = '';
+          showMessage('✅ Фото загружено! (' + Math.round(file.size/1024) + 'KB). Не забудьте сохранить!', 'success');
+          render();
+        };
+        reader.onerror = (err) => {
+          console.error('FileReader error:', err);
+          showMessage('❌ Ошибка чтения файла', 'error');
+        };
+        reader.readAsDataURL(file);
+      } catch (error) {
+        console.error('Upload error:', error);
+        showMessage('❌ Ошибка: ' + error.message, 'error');
+      }
+    }
+
+    function addProduct() {
+      if (!content) return;
+      content.products.push({
+        id: Date.now(),
+        title: 'Новый товар',
+        description: 'Описание',
+        price: 0,
+        features: ['Функция 1'],
+        color: 'green',
+        icon: '📦',
+        image: ''
+      });
+      render();
+    }
+
+    function deleteProduct(id) {
+      if (!content) return;
+      if (!confirm('Удалить этот товар?')) return;
+      content.products = content.products.filter(p => p.id !== id);
+      render();
+    }
+
+    async function saveContent() {
+      if (!content) {
+        showMessage('❌ Нет данных для сохранения', 'error');
+        return;
+      }
+      
+      console.log('Saving content...', JSON.stringify(content).length, 'bytes');
+      
+      const btn = document.querySelector('.btn-save');
+      btn.disabled = true;
+      btn.textContent = 'Сохранение...';
+      
+      try {
+        const res = await fetch('/api/content', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(content)
+        });
+        
+        console.log('Response status:', res.status);
+        
+        if (res.ok) {
+          const result = await res.json();
+          console.log('Save result:', result);
+          showMessage('✅ Контент успешно сохранён!', 'success');
+          await fetchContent();
+        } else {
+          const error = await res.json();
+          console.error('Save error:', error);
+          showMessage('❌ Ошибка: ' + (error.error || 'при сохранении'), 'error');
+        }
+      } catch (error) {
+        console.error('Save exception:', error);
+        showMessage('❌ Ошибка: ' + error.message, 'error');
+      }
+      
+      btn.disabled = false;
+      btn.textContent = '💾 Сохранить все изменения';
+    }
+
+    // Initialize
+    checkAuth();
+  </script>
+</body>
+</html>
