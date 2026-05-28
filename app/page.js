@@ -81,7 +81,82 @@ export default function Home() {
             
             <nav className="hidden lg:flex items-center space-x-6">
               <a href="#about" className="text-[#3D3D3D] hover:text-[#8B7355] transition">О нас</a>
-              <a href="#catalog" className="text-[#3D3D3D] hover:text-[#8B7355] transition">Виды купольных беседок</a>
+              
+              {/* Catalog Dropdown */}
+              <div className="relative group">
+                <a href="#types" className="text-[#3D3D3D] hover:text-[#8B7355] transition flex items-center">
+                  Виды купольных беседок
+                  <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </a>
+                
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[700px] bg-white rounded-2xl shadow-2xl p-6 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                  <div className="grid grid-cols-2 gap-6">
+                    {/* Column 1 */}
+                    <div className="space-y-4">
+                      <div className="flex items-start space-x-3">
+                        <img src="/uploads/111.jpg" alt="Купольные беседки" className="w-16 h-16 rounded-lg object-cover"/>
+                        <div>
+                          <h4 className="font-bold text-[#3D3D3D] mb-1">Купольные беседки</h4>
+                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Круглая беседка с 1/2</a>
+                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Круглая беседка с дверью 2,25м</a>
+                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Овальная беседка</a>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-start space-x-3">
+                        <img src="/uploads/111.jpg" alt="Купольные павильоны для бассейна" className="w-16 h-16 rounded-lg object-cover"/>
+                        <div>
+                          <h4 className="font-bold text-[#3D3D3D] mb-1">Купольные павильоны для бассейна</h4>
+                          <a href="/kruglyj-pavilon-dlya-bassejna" className="block text-sm text-gray-600 hover:text-[#8B7355]">Круглый павильон для бассейна с 1/2</a>
+                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Круглый павильон для бассейна с дверью 2,25м</a>
+                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Овальный павильон для бассейна</a>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-start space-x-3">
+                        <img src="/uploads/111.jpg" alt="Купольные теплицы" className="w-16 h-16 rounded-lg object-cover"/>
+                        <div>
+                          <h4 className="font-bold text-[#3D3D3D] mb-1">Купольные теплицы</h4>
+                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Овальные купольные теплицы</a>
+                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Купольные теплицы</a>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Column 2 */}
+                    <div className="space-y-4">
+                      <div className="flex items-start space-x-3">
+                        <img src="/uploads/111.jpg" alt="Купольные гриль-беседки" className="w-16 h-16 rounded-lg object-cover"/>
+                        <div>
+                          <h4 className="font-bold text-[#3D3D3D] mb-1">Купольные гриль-беседки</h4>
+                          <a href="/grill-besedki" className="block text-sm text-gray-600 hover:text-[#8B7355]">Круглая гриль-беседка с 1/2</a>
+                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Круглая гриль-беседка с 1,5 м</a>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-start space-x-3">
+                        <img src="/uploads/111.jpg" alt="Бескаркасные купольные беседки" className="w-16 h-16 rounded-lg object-cover"/>
+                        <div>
+                          <h4 className="font-bold text-[#3D3D3D] mb-1">Бескаркасные купольные беседки</h4>
+                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Бескаркасная круглая беседка с 1,5 м</a>
+                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Бескаркасные купольные беседки с полов...</a>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-start space-x-3">
+                        <img src="/uploads/111.jpg" alt="Фундаменты" className="w-16 h-16 rounded-lg object-cover"/>
+                        <div>
+                          <h4 className="font-bold text-[#3D3D3D] mb-1">Фундаменты</h4>
+                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Фундамент для купола</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
               <a href="#prices" className="text-[#3D3D3D] hover:text-[#8B7355] transition">Прайс</a>
               <a href="#gallery" className="text-[#3D3D3D] hover:text-[#8B7355] transition">Фотогалерея</a>
               <a href="#production" className="text-[#3D3D3D] hover:text-[#8B7355] transition">Производство</a>
