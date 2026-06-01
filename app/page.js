@@ -1,12 +1,14 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useCart } from "./cart/context";
 
 export default function Home() {
   const [content, setContent] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const { addItem, totalCount } = useCart();
 
   const galleryImages = [
     "/uploads/111.jpg",
@@ -51,129 +53,66 @@ export default function Home() {
       workTime: "Пн-Вс 8:00 - 18:00"
     },
     products: [
-      { id: 1, title: "КРУГЛЫЕ КУПОЛЬНЫЕ БЕСЕДКИ", description: "Диаметр: 3м, 4м, 5м, 6м, 7м, 8м, 10м, 12м", price: 89000, features: ["Панорамное остекление", "Порошковая покраска", "Без фундамента"], color: "green", icon: "⛺" },
-      { id: 2, title: "КУПОЛЬНЫЕ ГРИЛЬ-БЕСЕДКИ", description: "Диаметр: 4м, 5м, 6м, 7м, 8м, 10м", price: 129000, features: ["Огнеупорные материалы", "Система вентиляции", "Зона для мангала"], color: "orange", icon: "🔥" },
-      { id: 3, title: "ПАВИЛЬОНЫ ДЛЯ БАССЕЙНА", description: "Круглые: 5м-12м | Овальные: 6м-20м", price: 149000, features: ["Герметичная конструкция", "Вентиляция и осушение", "Раздвижные системы"], color: "cyan", icon: "🏊" },
-      { id: 4, title: "ОВАЛЬНЫЕ БЕСЕДКИ", description: "Ширина: 3-12м | Длина: 4-30м", price: 159000, features: ["Индивидуальные размеры", "Любая конфигурация", "Для коммерческих проектов"], color: "purple", icon: "〰️" },
-      { id: 5, title: "КУПОЛЬНЫЕ БЕСЕДКИ ДЛЯ ГЛЭМПИНГА", description: "Диаметр: 4м, 5м, 6м, 7м, 8м", price: 199000, features: ["Премиум комплектация", "Панорамное остекление", "Для круглогодичного отдыха"], color: "pink", icon: "🏨" },
-      { id: 6, title: "КУПОЛЬНЫЕ ТЕПЛИЦЫ", description: "Диаметр: 3м, 4м, 5м, 6м, 7м, 8м", price: 79000, features: ["Круглогодичное выращивание", "Оптимальный микроклимат", "Защита от заморозков"], color: "yellow", icon: "🌱" }
+      { id: 1, title: "Купол Mini", description: "Площадь: 7 м²\nРазмер: h 2,3 x d 3 м.\nВместимость: до 6 чел.", price: 195000, features: ["Панорамное остекление", "Порошковая покраска", "Без фундамента"], color: "green", icon: "⛺", image: "" },
+      { id: 2, title: "Купол Mini Plus", description: "Площадь: 9,6 м²\nРазмер: h 2,3 x d 3,5 м.\nВместимость: до 6 чел.", price: 205000, features: ["Огнеупорные материалы", "Система вентиляции", "Зона для мангала"], color: "orange", icon: "🔥", image: "" },
+      { id: 3, title: "Купол Normal", description: "Площадь: 12,6 м²\nРазмер: h 2,3 x d 4 м.\nВместимость: до 8 чел.", price: 215000, features: ["Герметичная конструкция", "Вентиляция и осушение", "Раздвижные системы"], color: "cyan", icon: "🏊", image: "" },
+      { id: 4, title: "Купол Normal Plus", description: "Площадь: 15 м²\nРазмер: h 2,3 x d 4,5 м.\nВместимость: до 10 чел.", price: 245000, features: ["Индивидуальные размеры", "Любая конфигурация", "Для коммерческих проектов"], color: "purple", icon: "〰️", image: "" },
+      { id: 5, title: "Купол Big", description: "Площадь: 19 м²\nРазмер: h 2,3 x d 5 м.\nВместимость: до 12 чел.", price: 295000, features: ["Премиум комплектация", "Панорамное остекление", "Для круглогодичного отдыха"], color: "pink", icon: "🏨", image: "" },
+      { id: 6, title: "Купол Big Plus", description: "Площадь: 28 м²\nРазмер: h 2,3 x d 6 м.\nВместимость: до 16 чел.", price: 345000, features: ["Круглогодичное выращивание", "Оптимальный микроклимат", "Защита от заморозков"], color: "yellow", icon: "🌱", image: "" }
     ]
   };
 
   const data = content || defaultData;
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-[#F7F7F7]">
       {/* Header */}
-      <header className="bg-white shadow-md sticky top-0 z-50">
+      <header className="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-100">
         <div className="container mx-auto px-4 py-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <svg className="w-12 h-12" viewBox="0 0 100 100" fill="none">
-                <circle cx="50" cy="50" r="45" stroke="#3D3D3D" strokeWidth="3"/>
-                <path d="M50 5 C25 5 5 25 5 50 C5 75 25 95 50 95 C75 95 95 75 95 50 C95 25 75 5 50 5" stroke="#3D3D3D" strokeWidth="2"/>
-                <path d="M50 5 V95 M5 50 H95 M20 20 L80 80 M80 20 L20 80" stroke="#3D3D3D" strokeWidth="1"/>
+            <div className="flex items-center space-x-3">
+              <svg className="w-10 h-10" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="45" stroke="#005BFF" strokeWidth="3"/>
+                <path d="M50 5 C25 5 5 25 5 50 C5 75 25 95 50 95 C75 95 95 75 95 50 C95 25 75 5 50 5" stroke="#005BFF" strokeWidth="2"/>
+                <path d="M50 5 V95 M5 50 H95 M20 20 L80 80 M80 20 L20 80" stroke="#005BFF" strokeWidth="1"/>
               </svg>
               <div>
-                <p className="text-xl font-bold text-[#3D3D3D]">КУПОЛ РФ</p>
+                <p className="text-lg font-bold text-[#001A34]">КУПОЛ РФ</p>
+                <p className="text-xs text-gray-400">ОТ ПРОИЗВОДИТЕЛЯ</p>
               </div>
             </div>
             
-            <nav className="hidden lg:flex items-center space-x-6">
-              <a href="#about" className="text-[#3D3D3D] hover:text-[#8B7355] transition">О нас</a>
-              
-              {/* Catalog Dropdown */}
-              <div className="relative group">
-                <a href="#types" className="text-[#3D3D3D] hover:text-[#8B7355] transition flex items-center">
-                  Виды купольных беседок
-                  <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
-                  </svg>
-                </a>
-                
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[700px] bg-white rounded-2xl shadow-2xl p-6 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                  <div className="grid grid-cols-2 gap-6">
-                    {/* Column 1 */}
-                    <div className="space-y-4">
-                      <div className="flex items-start space-x-3">
-                        <img src="/uploads/111.jpg" alt="Купольные беседки" className="w-16 h-16 rounded-lg object-cover"/>
-                        <div>
-                          <h4 className="font-bold text-[#3D3D3D] mb-1">Купольные беседки</h4>
-                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Круглая беседка с 1/2</a>
-                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Круглая беседка с дверью 2,25м</a>
-                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Овальная беседка</a>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-start space-x-3">
-                        <img src="/uploads/111.jpg" alt="Купольные павильоны для бассейна" className="w-16 h-16 rounded-lg object-cover"/>
-                        <div>
-                          <h4 className="font-bold text-[#3D3D3D] mb-1">Купольные павильоны для бассейна</h4>
-                          <a href="/kruglyj-pavilon-dlya-bassejna" className="block text-sm text-gray-600 hover:text-[#8B7355]">Круглый павильон для бассейна с 1/2</a>
-                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Круглый павильон для бассейна с дверью 2,25м</a>
-                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Овальный павильон для бассейна</a>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-start space-x-3">
-                        <img src="/uploads/111.jpg" alt="Купольные теплицы" className="w-16 h-16 rounded-lg object-cover"/>
-                        <div>
-                          <h4 className="font-bold text-[#3D3D3D] mb-1">Купольные теплицы</h4>
-                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Овальные купольные теплицы</a>
-                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Купольные теплицы</a>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    {/* Column 2 */}
-                    <div className="space-y-4">
-                      <div className="flex items-start space-x-3">
-                        <img src="/uploads/111.jpg" alt="Купольные гриль-беседки" className="w-16 h-16 rounded-lg object-cover"/>
-                        <div>
-                          <h4 className="font-bold text-[#3D3D3D] mb-1">Купольные гриль-беседки</h4>
-                          <a href="/grill-besedki" className="block text-sm text-gray-600 hover:text-[#8B7355]">Круглая гриль-беседка с 1/2</a>
-                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Круглая гриль-беседка с 1,5 м</a>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-start space-x-3">
-                        <img src="/uploads/111.jpg" alt="Бескаркасные купольные беседки" className="w-16 h-16 rounded-lg object-cover"/>
-                        <div>
-                          <h4 className="font-bold text-[#3D3D3D] mb-1">Бескаркасные купольные беседки</h4>
-                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Бескаркасная круглая беседка с 1,5 м</a>
-                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Бескаркасные купольные беседки с полов...</a>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-start space-x-3">
-                        <img src="/uploads/111.jpg" alt="Фундаменты" className="w-16 h-16 rounded-lg object-cover"/>
-                        <div>
-                          <h4 className="font-bold text-[#3D3D3D] mb-1">Фундаменты</h4>
-                          <a href="#contacts" className="block text-sm text-gray-600 hover:text-[#8B7355]">Фундамент для купола</a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <a href="#prices" className="text-[#3D3D3D] hover:text-[#8B7355] transition">Прайс</a>
-              <a href="#gallery" className="text-[#3D3D3D] hover:text-[#8B7355] transition">Фотогалерея</a>
-              <a href="#production" className="text-[#3D3D3D] hover:text-[#8B7355] transition">Производство</a>
+            <nav className="hidden lg:flex items-center space-x-8">
+              <a href="#about" className="text-sm text-[#001A34] hover:text-[#005BFF] transition font-medium">О нас</a>
+              <a href="#catalog" className="text-sm text-[#001A34] hover:text-[#005BFF] transition font-medium">Каталог</a>
+              <a href="#gallery" className="text-sm text-[#001A34] hover:text-[#005BFF] transition font-medium">Фотогалерея</a>
+              <a href="#production" className="text-sm text-[#001A34] hover:text-[#005BFF] transition font-medium">Производство</a>
+              <a href="#contacts" className="text-sm text-[#001A34] hover:text-[#005BFF] transition font-medium">Контакты</a>
             </nav>
             
-            <div className="hidden xl:block text-right">
-              <p className="text-sm text-[#3D3D3D]">{data.site.address}</p>
-              <p className="text-sm text-gray-500">{data.site.workTime}</p>
-              <p className="text-lg font-bold text-[#3D3D3D]">{data.site.phone}</p>
+            <div className="hidden xl:flex items-center space-x-4">
+              <div className="text-right">
+                <p className="text-sm font-bold text-[#001A34]">{data.site.phone}</p>
+                <p className="text-xs text-gray-400">{data.site.workTime}</p>
+              </div>
+              <a href={`tel:${data.site.phone.replace(/[^0-9+]/g, "")}`} 
+                className="bg-[#005BFF] text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-[#004ecc] transition text-sm">
+                Позвонить
+              </a>
+              <a href="/cart" className="relative p-2 text-[#001A34] hover:text-[#005BFF] transition">
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                </svg>
+                {totalCount > 0 && (
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#005BFF] text-white text-xs rounded-full flex items-center justify-center font-bold">
+                    {totalCount}
+                  </span>
+                )}
+              </a>
             </div>
             
-            <a href="tel:{data.site.phone.replace(/[^0-9+]/g, '')}" className="hidden md:block bg-[#3D3D3D] text-white px-6 py-2 rounded-full font-semibold hover:bg-[#5A4A3A] transition">
-              Позвонить
-            </a>
-            
-            <button onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <button onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden p-2">
+              <svg className="w-6 h-6 text-[#001A34]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {menuOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/>
                 ) : (
@@ -185,436 +124,265 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative h-[80vh] flex items-center">
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{backgroundImage: "url('/uploads/111.jpg')"}}
-        >
-          <div className="absolute inset-0 bg-black/30"></div>
+      {/* Hero */}
+      <section className="relative h-[70vh] flex items-center">
+        <div className="absolute inset-0 bg-cover bg-center" style={{backgroundImage: "url('/uploads/111.jpg')"}}>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#001A34]/80 to-[#001A34]/40"></div>
         </div>
-        
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-2xl text-white">
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold mb-4">КУПОЛ НК</h1>
-            <p className="text-2xl sm:text-3xl mb-8">КУПОЛЬНЫЕ БЕСЕДКИ ОТ ПРОИЗВОДИТЕЛЯ</p>
-            
-            <div className="space-y-3 mb-8">
-              <p className="text-lg">Из монолитного поликарбоната</p>
-              <p className="text-lg">Срок службы до {data.site.lifespan}</p>
-              <p className="text-lg">Срок изготовления {data.site.productionTime}</p>
-              <p className="text-lg">Гарантия на изделия {data.site.warranty}</p>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">Купольные беседки</h1>
+            <p className="text-xl sm:text-2xl mb-6 text-gray-200">от производителя в Нижнекамске</p>
+            <div className="flex flex-wrap gap-3 mb-8 text-sm">
+              <span className="bg-white/20 backdrop-blur px-4 py-2 rounded-full">Из монолитного поликарбоната</span>
+              <span className="bg-white/20 backdrop-blur px-4 py-2 rounded-full">Срок службы до {data.site.lifespan}</span>
+              <span className="bg-white/20 backdrop-blur px-4 py-2 rounded-full">Гарантия {data.site.warranty}</span>
             </div>
-            
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a href="#contacts" className="bg-[#3D3D3D] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#5A4A3A] transition text-center">
-                ЗАКАЗАТЬ
-              </a>
-              <a href={`tel:${data.site.phone.replace(/[^0-9+]/g, '')}`} className="bg-[#3D3D3D] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#5A4A3A] transition text-center">
-                {data.site.phone}
-              </a>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a href="#catalog" className="bg-[#005BFF] text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-[#004ecc] transition text-center text-sm">Смотреть каталог</a>
+              <a href={`tel:${data.site.phone.replace(/[^0-9+]/g, "")}`} className="bg-white text-[#001A34] px-8 py-3.5 rounded-lg font-semibold hover:bg-gray-100 transition text-center text-sm">{data.site.phone}</a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* About Section */}
+      {/* About */}
       <section id="about" className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl font-bold text-center mb-12 text-[#3D3D3D]">О нас</h2>
-            
+            <h2 className="text-3xl font-bold text-center mb-12 text-[#001A34]">О нас</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div className="space-y-6">
-                <p className="text-lg text-gray-700">
-                  Занимаемся производством и монтажом купольных беседок!
-                </p>
-                <p className="text-lg text-gray-700">
-                  У нас происходит полный цикл от резки монолитного поликарбоната, профильной трубы и заканчивая порошковой покраской, благодаря этому у нас низкие цены и отличное качество.
-                </p>
-                <p className="text-lg text-gray-700">
-                  Отправляем по всей России.
-                </p>
-                <p className="text-lg text-gray-700">
-                  Оставьте заявку и мы вам перезвоним.
-                </p>
-                
-                <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200 mt-8">
-                  <h3 className="text-xl font-bold mb-4 text-[#3D3D3D]">Перезвоните мне</h3>
-                  <form className="space-y-4">
-                    <input type="text" placeholder="Ваше имя" className="w-full px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-[#8B7355] text-base" required />
-                    <div className="flex items-center border border-gray-300 rounded-full overflow-hidden">
-                      <div className="bg-gray-100 px-3 py-3 flex items-center space-x-1">
-                        <span>🇷🇺</span>
-                        <span className="text-gray-500">+7</span>
-                      </div>
-                      <input type="tel" placeholder="(000) 000-00-00" className="flex-1 px-4 py-3 focus:outline-none text-base" required />
-                    </div>
-                    <button type="submit" className="w-full bg-[#3D3D3D] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#5A4A3A] transition text-lg">
-                      Перезвоните мне
-                    </button>
-                  </form>
+              <div className="space-y-5">
+                <p className="text-gray-600 leading-relaxed">Занимаемся производством и монтажом купольных беседок! У нас происходит полный цикл от резки монолитного поликарбоната, профильной трубы и заканчивая порошковой покраской.</p>
+                <p className="text-gray-600 leading-relaxed">Благодаря этому у нас низкие цены и отличное качество. Отправляем по всей России.</p>
+                <div className="grid grid-cols-2 gap-4 pt-4">
+                  <div className="bg-[#F7F7F7] rounded-xl p-4 text-center">
+                    <p className="text-2xl font-bold text-[#005BFF]">4+</p>
+                    <p className="text-sm text-gray-500">года на рынке</p>
+                  </div>
+                  <div className="bg-[#F7F7F7] rounded-xl p-4 text-center">
+                    <p className="text-2xl font-bold text-[#005BFF]">73</p>
+                    <p className="text-sm text-gray-500">региона РФ</p>
+                  </div>
+                  <div className="bg-[#F7F7F7] rounded-xl p-4 text-center">
+                    <p className="text-2xl font-bold text-[#005BFF]">93%</p>
+                    <p className="text-sm text-gray-500">рекомендуют</p>
+                  </div>
+                  <div className="bg-[#F7F7F7] rounded-xl p-4 text-center">
+                    <p className="text-2xl font-bold text-[#005BFF]">7</p>
+                    <p className="text-sm text-gray-500">дней производство</p>
+                  </div>
                 </div>
               </div>
-              
               <div className="flex justify-center">
-                <img 
-                  src="/uploads/112.png" 
-                  alt="Купольная беседка" 
-                  className="max-w-full h-auto rounded-xl shadow-2xl"
-                />
+                <img src="/uploads/112.png" alt="Купольная беседка" className="max-w-full h-auto rounded-2xl shadow-lg"/>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Types Section */}
-      <section id="types" className="py-16 bg-gray-50">
+      {/* Catalog */}
+      <section id="catalog" className="py-16 bg-[#F7F7F7]">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center mb-12 text-[#3D3D3D]">Виды купольных беседок</h2>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {[
-              { title: "КУПОЛЬНЫЕ ГРИЛЬ БЕСЕДКИ", img: "/uploads/111.jpg", link: "/grill-besedki" },
-              { title: "КУПОЛЬНЫЕ БЕСЕДКИ С ДВЕРЬЮ", img: "/uploads/111.jpg", link: null },
-              { title: "КУПОЛЬНАЯ БЕСЕДКА С ПОЛОВИНОЙ ОТКРЫВАНИЯ", img: "/uploads/111.jpg", link: "/kupolnaya-besedka-polnaya-otkryvanie" },
-              { title: "КРУГЛЫЙ ПАВИЛЬОН ДЛЯ БАССЕЙНА", img: "/uploads/111.jpg", link: "/kruglyj-pavilon-dlya-bassejna" },
-              { title: "ОВАЛЬНЫЙ ПАВИЛЬОН ДЛЯ БАССЕЙНА", img: "/uploads/111.jpg", link: null }
-            ].map((item, index) => (
-              <div 
-                key={index} 
-                onClick={() => item.link && window.location.assign(item.link)}
-                className={`text-center ${item.link ? 'cursor-pointer' : ''}`}
-              >
-                <img 
-                  src={item.img} 
-                  alt={item.title} 
-                  className="w-full h-64 object-cover rounded-2xl mb-4 shadow-lg"
-                />
-                <h3 className="text-sm font-bold text-[#3D3D3D]">{item.title}</h3>
+          <h2 className="text-3xl font-bold text-center mb-12 text-[#001A34]">Каталог купольных беседок</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
+            {data.products.map((product) => (
+              <div key={product.id} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition flex flex-col">
+                <div className="h-64 bg-white flex items-center justify-center relative p-4">
+                  {product.image ? (
+                    <img src={product.image} alt={product.title} className="w-full h-full object-contain"/>
+                  ) : (
+                    <div className="text-center">
+                      <span className="text-8xl">{product.icon || "📦"}</span>
+                    </div>
+                  )}
+                </div>
+                <div className="p-5 flex-1 flex flex-col">
+                  <h3 className="text-lg font-bold mb-2 text-[#001A34]">{product.title}</h3>
+                  <p className="text-sm text-gray-500 mb-4 whitespace-pre-line leading-relaxed">{product.description}</p>
+                  <div className="mt-auto">
+                    <p className="text-2xl font-bold text-[#001A34] mb-4">{product.price.toLocaleString()} ₽</p>
+                    <div className="flex gap-2">
+                      <button 
+                        onClick={() => addItem(product)}
+                        className="flex-1 bg-[#005BFF] text-white py-2.5 rounded-lg font-semibold hover:bg-[#004ecc] transition text-center text-sm"
+                      >
+                        В КОРЗИНУ
+                      </button>
+                      <a href={`/product/${product.id}`} className="flex-1 bg-white text-[#005BFF] py-2.5 rounded-lg font-semibold border border-[#005BFF] hover:bg-[#005BFF]/5 transition text-center text-sm">ПОДРОБНО</a>
+                    </div>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Photo Gallery Section */}
-      <section id="gallery" className="py-16 bg-white">
+      {/* Types */}
+      <section id="types" className="py-16 bg-white">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center mb-12 text-[#3D3D3D]">Фотогалерея</h2>
-          
+          <h2 className="text-3xl font-bold text-center mb-12 text-[#001A34]">Виды купольных беседок</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
+            {[
+              { title: "КУПОЛЬНЫЕ ГРИЛЬ БЕСЕДКИ", img: "/uploads/111.jpg", id: 2 },
+              { title: "КУПОЛЬНЫЕ БЕСЕДКИ С ДВЕРЬЮ", img: "/uploads/111.jpg", id: 1 },
+              { title: "КУПОЛЬНАЯ БЕСЕДКА С ПОЛОВИНОЙ ОТКРЫВАНИЯ", img: "/uploads/111.jpg", id: 3 },
+              { title: "КРУГЛЫЙ ПАВИЛЬОН ДЛЯ БАССЕЙНА", img: "/uploads/111.jpg", id: 4 },
+              { title: "ОВАЛЬНЫЙ ПАВИЛЬОН ДЛЯ БАССЕЙНА", img: "/uploads/111.jpg", id: 5 }
+            ].map((item, index) => (
+              <div key={index} onClick={() => item.id && window.location.assign(`/product/${item.id}`)} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition cursor-pointer">
+                <img src={item.img} alt={item.title} className="w-full h-56 object-cover"/>
+                <div className="p-4">
+                  <h3 className="text-sm font-bold text-[#001A34]">{item.title}</h3>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section id="gallery" className="py-16 bg-[#F7F7F7]">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 text-[#001A34]">Фотогалерея</h2>
           <div className="max-w-4xl mx-auto relative">
-            <div className="relative">
-              <img 
-                src={galleryImages[currentSlide]} 
-                alt={`Купольная беседка ${currentSlide + 1}`} 
-                className="w-full h-[500px] object-cover rounded-3xl shadow-2xl"
-              />
-              
-              <button 
-                onClick={prevSlide}
-                className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/80 hover:bg-white rounded-full flex items-center justify-center shadow-lg transition"
-              >
-                <svg className="w-6 h-6 text-[#3D3D3D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="relative bg-white rounded-2xl overflow-hidden shadow-sm">
+              <img src={galleryImages[currentSlide]} alt={`Купольная беседка ${currentSlide + 1}`} className="w-full h-[450px] object-cover"/>
+              <button onClick={prevSlide} className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-md transition">
+                <svg className="w-5 h-5 text-[#001A34]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7"/>
                 </svg>
               </button>
-              
-              <button 
-                onClick={nextSlide}
-                className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/80 hover:bg-white rounded-full flex items-center justify-center shadow-lg transition"
-              >
-                <svg className="w-6 h-6 text-[#3D3D3D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <button onClick={nextSlide} className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-md transition">
+                <svg className="w-5 h-5 text-[#001A34]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/>
                 </svg>
               </button>
-              
-              <div className="flex justify-center mt-6 space-x-2">
-                {galleryImages.map((_, index) => (
-                  <button 
-                    key={index} 
-                    onClick={() => setCurrentSlide(index)}
-                    className={`w-3 h-3 rounded-full transition ${index === currentSlide ? 'bg-[#8B7355] scale-125' : 'bg-gray-300 hover:bg-gray-400'}`}
-                  ></button>
-                ))}
-              </div>
+            </div>
+            <div className="flex justify-center mt-4 space-x-2">
+              {galleryImages.map((_, index) => (
+                <button key={index} onClick={() => setCurrentSlide(index)} className={`w-2.5 h-2.5 rounded-full transition ${index === currentSlide ? "bg-[#005BFF]" : "bg-gray-300 hover:bg-gray-400"}`}></button>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Glamping Section */}
+      {/* Glamping */}
       <section id="glamping" className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl font-bold text-center mb-8 text-[#3D3D3D]">Купольные беседки для глэмпинга</h2>
-            
-            <p className="text-lg text-center mb-12 text-[#3D3D3D]">
-              РОСКОШНЫЙ ГЛЭМПИНГ В КУПОЛЬНОЙ БЕСЕДКЕ: НОВАЯ ФОРМА ОТДЫХА!
-            </p>
-            
+            <h2 className="text-3xl font-bold text-center mb-8 text-[#001A34]">Купольные беседки для глэмпинга</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-              <div className="space-y-6">
-                <p className="text-gray-700">
-                  Устали от однообразных отелей и скучных кемпингов? Мечтаете о необычном отдыхе, который запомнится навсегда?
-                </p>
-                <p className="text-gray-700">
-                  Представляем вашему вниманию эксклюзивные купольные беседки для глэмпинга – идеальное сочетание комфорта и природной роскоши!
-                </p>
-                
-                <div className="mt-8">
-                  <h3 className="text-xl font-bold mb-4 text-[#3D3D3D]">Почему наши купольные беседки – это выбор успешных людей:</h3>
-                  <ul className="space-y-2 text-gray-700">
-                    <li className="flex items-start">
-                      <span className="mr-2">✓</span>
-                      <span>Изящный дизайн, вдохновленный архитектурой древних храмов</span>
+              <div className="space-y-5">
+                <p className="text-gray-600 leading-relaxed">Устали от однообразных отелей и скучных кемпингов? Мечтаете о необычном отдыхе, который запомнится навсегда? Представляем вашему вниманию эксклюзивные купольные беседки для глэмпинга.</p>
+                <ul className="space-y-3 text-gray-600">
+                  {["Изящный дизайн, вдохновленный архитектурой древних храмов", "Прочная конструкция из современных материалов", "Максимальная защита от непогоды", "Уникальная система вентиляции", "Возможность установки в любом месте"].map((item, i) => (
+                    <li key={i} className="flex items-start">
+                      <span className="text-[#005BFF] mr-2 mt-1">✓</span>
+                      <span>{item}</span>
                     </li>
-                    <li className="flex items-start">
-                      <span className="mr-2">✓</span>
-                      <span>Прочная конструкция из современных материалов</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="mr-2">✓</span>
-                      <span>Максимальная защита от непогоды при минималистичном весе</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="mr-2">✓</span>
-                      <span>Уникальная система вентиляции для идеального микроклимата</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="mr-2">✓</span>
-                      <span>Возможность установки в любом живописном месте</span>
-                    </li>
-                  </ul>
-                </div>
-                
-                <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200 mt-8">
-                  <h3 className="text-xl font-bold mb-4 text-[#3D3D3D]">Оставьте заявку и наш менеджер проконсультирует вас</h3>
-                  <form className="space-y-4">
-                    <input type="text" placeholder="Ваше имя" className="w-full px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-[#8B7355] text-base" required />
-                    <div className="flex items-center border border-gray-300 rounded-full overflow-hidden">
-                      <div className="bg-gray-100 px-3 py-3 flex items-center space-x-1">
-                        <span>🇷🇺</span>
-                        <span className="text-gray-500">+7</span>
-                      </div>
-                      <input type="tel" placeholder="(000) 000-00-00" className="flex-1 px-4 py-3 focus:outline-none text-base" required />
-                    </div>
-                    <button type="submit" className="w-full bg-[#3D3D3D] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#5A4A3A] transition text-lg">
-                      Перезвоните мне
-                    </button>
-                  </form>
-                </div>
+                  ))}
+                </ul>
+                <a href="#contacts" className="inline-block bg-[#005BFF] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#004ecc] transition text-sm mt-4">Получить консультацию</a>
               </div>
-              
               <div className="flex justify-center">
-                <video 
-                  src="/uploads/video1.mp4" 
-                  controls 
-                  className="w-full max-w-lg rounded-3xl shadow-2xl"
-                  poster="/uploads/111.jpg"
-                >
-                  Ваш браузер не поддерживает видео.
-                </video>
+                <video src="/uploads/video1.mp4" controls className="w-full max-w-lg rounded-xl shadow-sm" poster="/uploads/111.jpg">Ваш браузер не поддерживает видео.</video>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Reviews Section */}
-      <section id="reviews" className="py-16 bg-white">
+      {/* Reviews */}
+      <section id="reviews" className="py-16 bg-[#F7F7F7]">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center mb-12 text-[#3D3D3D]">Отзывы</h2>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-12 text-[#001A34]">Отзывы</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="relative rounded-2xl overflow-hidden shadow-lg bg-gray-900">
-                <video 
-                  src="/uploads/video1.mp4" 
-                  controls 
-                  className="w-full h-96 object-cover"
-                  poster="/uploads/111.jpg"
-                >
-                  Ваш браузер не поддерживает видео.
-                </video>
-                <div className="absolute top-4 left-1/2 -translate-x-1/2">
-                  <svg className="w-16 h-16 text-white/50" viewBox="0 0 100 100" fill="none">
-                    <circle cx="50" cy="50" r="45" stroke="currentColor" strokeWidth="2"/>
-                    <path d="M50 5 C25 5 5 25 5 50 C5 75 25 95 50 95 C75 95 95 75 95 50 C95 25 75 5 50 5" stroke="currentColor" strokeWidth="1"/>
-                    <path d="M50 5 V95 M5 50 H95 M20 20 L80 80 M80 20 L20 80" stroke="currentColor" strokeWidth="1"/>
-                  </svg>
-                </div>
-                <div className="absolute bottom-4 left-0 right-0 text-center">
-                  <p className="text-white text-lg font-bold">89173903666</p>
-                </div>
+              <div key={i} className="relative rounded-xl overflow-hidden shadow-sm bg-[#001A34]">
+                <video src="/uploads/video1.mp4" controls className="w-full h-80 object-cover" poster="/uploads/111.jpg">Ваш браузер не поддерживает видео.</video>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Production Section */}
-      <section id="production" className="py-16 bg-gray-50">
+      {/* Production */}
+      <section id="production" className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl font-bold text-center mb-12 text-[#3D3D3D]">Наше производство</h2>
-            
+            <h2 className="text-3xl font-bold text-center mb-12 text-[#001A34]">Наше производство</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
               <div className="space-y-4">
-                <ul className="space-y-3 text-gray-700">
-                  <li className="flex items-start">
-                    <span className="mr-2">•</span>
-                    <span>Надёжная конструкция</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="mr-2">•</span>
-                    <span>Каркас из холоднокатаной стальной профильной трубы 50х25х2, покрыт порошковой краской</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="mr-2">•</span>
-                    <span>Прозрачная оболочка выполнена из монолитного высокопрочного морозостойкого поликарбоната с УФ защитой (в 200 раз крепче стекла). Сохраняется комфортная температура в любую погоду, обеспечена циркуляция свежего воздуха благодаря идеальной конструкции.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="mr-2">•</span>
-                    <span>Срок службы беседок до 15 лет</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="mr-2">•</span>
-                    <span>Выдерживают любые снеговые и ветровые условия</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="mr-2">•</span>
-                    <span>Только цельно листовой поликарбонат, поэтому полностью герметичны</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="mr-2">•</span>
-                    <span>Только негорючие материалы</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="mr-2">•</span>
-                    <span>Купол имеет вид стеклянной прозрачной вытянутой полусферы.</span>
-                  </li>
-                </ul>
+                {["Надёжная конструкция", "Каркас из холоднокатаной стальной профильной трубы 50х25х2, покрыт порошковой краской", "Прозрачная оболочка из монолитного поликарбоната с УФ защитой (в 200 раз крепче стекла)", "Срок службы беседок до 15 лет", "Выдерживают любые снеговые и ветровые условия", "Только цельно листовой поликарбонат — полностью герметичны", "Только негорючие материалы", "Купол имеет вид стеклянной прозрачной вытянутой полусферы"].map((item, i) => (
+                  <div key={i} className="flex items-start">
+                    <span className="text-[#005BFF] mr-3 mt-1 text-lg">•</span>
+                    <span className="text-gray-600">{item}</span>
+                  </div>
+                ))}
               </div>
-              
               <div className="flex justify-center">
-                <img 
-                  src="/uploads/111.jpg" 
-                  alt="Наше производство" 
-                  className="max-w-full h-auto rounded-3xl shadow-2xl"
-                />
+                <img src="/uploads/111.jpg" alt="Наше производство" className="max-w-full h-auto rounded-2xl shadow-sm"/>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Catalog Section */}
-      <section id="catalog" className="py-16 bg-white">
+      {/* Contacts */}
+      <section id="contacts" className="py-16 bg-[#005BFF] text-white">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12 text-[#3D3D3D]">Каталог купольных конструкций</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {data.products.map((product) => (
-                <div 
-                  key={product.id} 
-                  onClick={() => {
-                    if (product.id === 2) {
-                      window.location.assign('/grill-besedki');
-                    } else if (product.id === 3) {
-                      window.location.assign('/kruglyj-pavilon-dlya-bassejna');
-                    } else {
-                      window.location.hash = 'contacts';
-                    }
-                  }}
-                  style={{cursor: 'pointer'}}
-                  className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition group border border-gray-200 h-full"
-                >
-                  <div className="h-64 bg-gradient-to-br from-[#8B7355] to-[#5A4A3A] flex items-center justify-center pointer-events-none">
-                    <span className="text-7xl">{product.icon}</span>
-                  </div>
-                  <div className="p-6 pointer-events-none">
-                    <h3 className="text-xl font-bold mb-3 text-[#3D3D3D] group-hover:text-[#8B7355] transition">{product.title}</h3>
-                    <p className="text-gray-600 mb-4">{product.description}</p>
-                    <ul className="text-gray-500 text-sm space-y-2 mb-4">
-                      {product.features?.slice(0, 3).map((feature, index) => (
-                        <li key={index}>✓ {feature}</li>
-                      ))}
-                    </ul>
-                    <p className="text-[#8B7355] font-bold text-2xl">от {product.price.toLocaleString()} ₽</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-      {/* Contact Section */}
-      <section id="contacts" className="py-16 bg-[#8B7355] text-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">Оставьте заявку</h2>
-            <p className="text-xl mb-8">Мы вам перезвоним и проконсультируем по всем вопросам</p>
-            <div className="bg-white text-gray-900 rounded-xl p-8 shadow-2xl">
+          <div className="max-w-xl mx-auto text-center">
+            <h2 className="text-3xl font-bold mb-4">Оставьте заявку</h2>
+            <p className="text-white/80 mb-8">Мы перезвоним и проконсультируем по всем вопросам</p>
+            <div className="bg-white rounded-xl p-8 shadow-lg">
               <form className="space-y-4">
-                <input type="text" placeholder="Ваше имя" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8B7355] text-base" required />
-                <input type="tel" placeholder="Ваш телефон" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8B7355] text-base" required />
-                <button type="submit" className="w-full bg-[#8B7355] text-white px-8 py-4 rounded-lg font-semibold hover:bg-[#5A4A3A] transition text-lg">
-                  Отправить заявку
-                </button>
+                <input type="text" placeholder="Ваше имя" className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005BFF] text-[#001A34] text-sm" required />
+                <input type="tel" placeholder="Ваш телефон" className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005BFF] text-[#001A34] text-sm" required />
+                <button type="submit" className="w-full bg-[#005BFF] text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-[#004ecc] transition text-sm">Отправить заявку</button>
               </form>
             </div>
-            <div className="mt-8 space-y-2 text-lg">
-              <p>📞 Телефон: {data.site.phone}</p>
-              <p>✉️ Email: {data.site.email}</p>
+            <div className="mt-8 space-y-2 text-sm text-white/80">
+              <p>📞 {data.site.phone}</p>
+              <p>✉️ {data.site.email}</p>
+              <p>📍 {data.site.address}</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#3D3D3D] text-gray-300 py-12">
+      <footer className="bg-[#001A34] text-gray-400 py-10">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
               <div>
-                <h3 className="text-2xl font-bold mb-6 text-white">Наши контакты</h3>
-                <div className="space-y-3">
-                  <p className="text-lg">📞 <a href={`tel:+79173903666`} className="hover:text-[#8B7355] transition">+7 9173903666</a></p>
-                  <p className="text-lg">✉️ <a href={`mailto:kamskiepechi@yandex.ru`} className="hover:text-[#8B7355] transition">kamskiepechi@yandex.ru</a></p>
-                  <p className="text-lg">📍 Пролетарская 53Б, Нижнекамск</p>
-                </div>
-                <div className="flex space-x-4 mt-6">
-                  <a href="https://vk.com" target="_blank" className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-[#8B7355] transition">
-                    <svg className="w-5 h-5 text-[#3D3D3D]" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zM17.5 15.8c-.2.3-.5.4-.9.4h-1.4c-.6 0-1-.2-1.3-.6l-1.4-2.2c-.1-.2-.3-.3-.5-.3h-2c-.2 0-.4.2-.4.4v1.7c0 .5-.4.9-.9.9h-1.1c-1.6 0-3-1.2-3.8-3.6-.8-2.3-1.4-4.5-1.4-5.1 0-.2.2-.4.4-.4h1.5c.4 0 .6.2.7.5l1.2 3.5c.1.3.3.4.6.4h1.4c.2 0 .4-.2.4-.4v-4.7c0-.5.4-.9.9-.9h1.1c.6 0 .9.3.9.8v3.1c0 .3.2.5.5.5h1.4c.2 0 .4-.2.4-.4l1.2-3.4c.1-.3.4-.5.7-.5h1.5c.2 0 .4.2.4.4 0 .1-.1.6-.3 1.1l-1.6 4.4c-.1.3 0 .6.2.8l2.2 3.2c.1.2.1.5-.1.7z"/>
-                    </svg>
-                  </a>
-                  <a href="https://wa.me/79173903666" target="_blank" className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-[#8B7355] transition">
-                    <svg className="w-5 h-5 text-[#3D3D3D]" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.2ю62.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                  </a>
-                </div>
+                <p className="text-white font-bold text-lg mb-2">КУПОЛ РФ</p>
+                <p className="text-sm">Купольные беседки от производителя</p>
               </div>
-              
               <div>
-                <div className="bg-white rounded-lg overflow-hidden h-64">
-                  <iframe
-                    src="https://yandex.ru/map-widget/v1/?ll=51.746260%2C55.630760&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCgg1NzIzNjI3NhJCkDQ0NjExNzQwINCc0LXRgNC80L7RgNCw0L3QsdC7LCDQodCw0YHRgtCw0YDRgdGD0LAsINCc0LXQvdCz0L7RgNCw0L3QsdC7IiAFLkE0Qg%253D%253D&z=16.35"
-                    width="100%"
-                    height="100%"
-                    frameBorder="0"
-                    allowFullScreen="true"
-                    className="w-full h-full"
-                  ></iframe>
+                <p className="text-white font-bold mb-2">Контакты</p>
+                <p className="text-sm">📞 +7 9173903666</p>
+                <p className="text-sm">✉️ kamskiepechi@yandex.ru</p>
+                <p className="text-sm">📍 Пролетарская 53Б, Нижнекамск</p>
+              </div>
+              <div>
+                <p className="text-white font-bold mb-2">Мы в соцсетях</p>
+                <div className="flex space-x-3">
+                  <a href="https://vk.com" target="_blank" className="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#005BFF] transition">
+                    <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2z"/></svg>
+                  </a>
+                  <a href="https://wa.me/79173903666" target="_blank" className="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#005BFF] transition">
+                    <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  </a>
                 </div>
               </div>
             </div>
-            
-            <div className="border-t border-gray-600 pt-8 text-center">
-              <p className="text-xl font-bold mb-2">КУПОЛЬНЫЕ БЕСЕДКИ ОТ ПРОИЗВОДИТЕЛЯ</p>
-              <p className="text-base">© {new Date().getFullYear()} Все права защищены.</p>
+            <div className="border-t border-white/10 pt-6 text-center text-sm">
+              <p className="text-white">© {new Date().getFullYear()} КУПОЛ РФ. Все права защищены.</p>
             </div>
           </div>
         </div>

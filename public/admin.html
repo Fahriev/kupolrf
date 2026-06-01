@@ -201,7 +201,7 @@
             <h3>Товар #${p.id}</h3>
             <button class="btn-danger" onclick="deleteProduct(${p.id})">🗑️</button>
           </div>
-          <div class="grid">
+            <div class="grid">
             <div class="form-group">
               <label>Название</label>
               <input type="text" value="${p.title || ''}" onchange="updateProduct(${p.id}, 'title', this.value)">
@@ -230,11 +230,48 @@
               <label>Иконка (если нет фото)</label>
               <input type="text" value="${p.icon || ''}" onchange="updateProduct(${p.id}, 'icon', this.value)">
             </div>
+            <div class="form-group">
+              <label>Минимальная ширина (м)</label>
+              <input type="number" step="0.5" value="${p.minWidth || 3}" onchange="updateProduct(${p.id}, 'minWidth', Number(this.value))">
+            </div>
+            <div class="form-group">
+              <label>Максимальная ширина (м)</label>
+              <input type="number" step="0.5" value="${p.maxWidth || 8}" onchange="updateProduct(${p.id}, 'maxWidth', Number(this.value))">
+            </div>
+            <div class="form-group">
+              <label>Минимальная длина (м)</label>
+              <input type="number" step="0.5" value="${p.minLength || 4}" onchange="updateProduct(${p.id}, 'minLength', Number(this.value))">
+            </div>
+            <div class="form-group">
+              <label>Максимальная длина (м)</label>
+              <input type="number" step="0.5" value="${p.maxLength || 13}" onchange="updateProduct(${p.id}, 'maxLength', Number(this.value))">
+            </div>
+            <div class="form-group">
+              <label>Цена за +0.5м ширины (₽)</label>
+              <input type="number" value="${p.pricePerWidth || 15000}" onchange="updateProduct(${p.id}, 'pricePerWidth', Number(this.value))">
+            </div>
+            <div class="form-group">
+              <label>Цена за +0.5м длины (₽)</label>
+              <input type="number" value="${p.pricePerLength || 10000}" onchange="updateProduct(${p.id}, 'pricePerLength', Number(this.value))">
+            </div>
             <div class="form-group" style="grid-column: 1 / -1;">
-              <label>Фото товара</label>
+              <label>Главное фото</label>
               ${p.image ? `<img src="${p.image}" style="max-width: 200px; max-height: 150px; object-fit: cover; margin-bottom: 0.5rem; border-radius: 0.375rem;"><br>` : '<p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 0.5rem;">Нет фото</p>'}
-              <input type="file" accept="image/*" onchange="uploadImage(${p.id}, this)">
-              <small style="color: #6b7280;">Макс. размер 500KB. Фото будет сохранено в JSON.</small>
+              <input type="file" accept="image/*" onchange="uploadMainImage(${p.id}, this)">
+              <small style="color: #6b7280;">Макс. размер 2MB. Фото будет сохранено в JSON.</small>
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>Фотогалерея (до 5 фото)</label>
+              <div id="gallery-${p.id}">
+                ${p.gallery && p.gallery.length > 0 ? p.gallery.map((img, i) => `
+                  <div style="display: inline-block; margin-right: 0.5rem; margin-bottom: 0.5rem;">
+                    <img src="${img}" style="width: 100px; height: 80px; object-fit: cover; border-radius: 0.375rem; vertical-align: middle;">
+                    <button onclick="removeGalleryImage(${p.id}, ${i})" style="background: #dc2626; color: white; border: none; border-radius: 0.25rem; padding: 0.25rem 0.5rem; margin-left: 0.25rem; cursor: pointer;">✕</button>
+                  </div>
+                `).join('') : '<p style="color: #6b7280; font-size: 0.875rem;">Нет фото</p>'}
+              </div>
+              <input type="file" accept="image/*" onchange="uploadGalleryImage(${p.id}, this)">
+              <small style="color: #6b7280;">Добавляйте фото по одному. Макс. размер 2MB каждое.</small>
             </div>
           </div>
         </div>
@@ -288,6 +325,80 @@
       } catch (error) {
         console.error('Upload error:', error);
         showMessage('❌ Ошибка: ' + error.message, 'error');
+      }
+    }
+
+    async function uploadMainImage(productId, input) {
+      const file = input.files[0];
+      if (!file) return;
+
+      if (file.size > 2 * 1024 * 1024) {
+        showMessage('❌ Размер фото не должен превышать 2MB', 'error');
+        return;
+      }
+      
+      const product = content.products.find(p => p.id === productId);
+      if (!product) {
+        showMessage('❌ Товар не найден', 'error');
+        return;
+      }
+      
+      try {
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          product.image = e.target.result;
+          showMessage('✅ Главное фото загружено! Не забудьте сохранить!', 'success');
+          render();
+        };
+        reader.readAsDataURL(file);
+      } catch (error) {
+        showMessage('❌ Ошибка: ' + error.message, 'error');
+      }
+    }
+
+    async function uploadGalleryImage(productId, input) {
+      const file = input.files[0];
+      if (!file) return;
+
+      if (file.size > 2 * 1024 * 1024) {
+        showMessage('❌ Размер фото не должен превышать 2MB', 'error');
+        return;
+      }
+
+      const product = content.products.find(p => p.id === productId);
+      if (!product) {
+        showMessage('❌ Товар не найден', 'error');
+        return;
+      }
+      
+      if (!product.gallery) {
+        product.gallery = [];
+      }
+      
+      if (product.gallery.length >= 5) {
+        showMessage('❌ Максимум 5 фото в галерее', 'error');
+        return;
+      }
+      
+      try {
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          product.gallery.push(e.target.result);
+          showMessage('✅ Фото добавлено в галерею! Не забудьте сохранить!', 'success');
+          render();
+        };
+        reader.readAsDataURL(file);
+      } catch (error) {
+        showMessage('❌ Ошибка: ' + error.message, 'error');
+      }
+    }
+
+    function removeGalleryImage(productId, index) {
+      if (!content) return;
+      const product = content.products.find(p => p.id === productId);
+      if (product && product.gallery) {
+        product.gallery.splice(index, 1);
+        render();
       }
     }
 
